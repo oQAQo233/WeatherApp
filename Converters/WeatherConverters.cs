@@ -141,4 +141,19 @@ namespace WeatherApp.Converters
             throw new NotImplementedException();
         }
     }
+
+    public class NullToVisibilityConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            var isInvert = parameter as string == "Invert";
+            var isNull = value == null;
+            return (isNull ^ isInvert) ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
 }

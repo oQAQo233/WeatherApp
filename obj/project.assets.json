@@ -8,19 +8,19 @@
     "net8.0-windows7.0": []
   },
   "packageFolders": {
-    "C:\\Users\\34660\\.nuget\\packages\\": {}
+    "C:\\Users\\25641\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\projects\\Weather\\WeatherApp\\WeatherApp.csproj",
+      "projectUniqueName": "D:\\.Net\\Project\\WeatherApp\\WeatherApp.csproj",
       "projectName": "WeatherApp",
-      "projectPath": "D:\\projects\\Weather\\WeatherApp\\WeatherApp.csproj",
-      "packagesPath": "C:\\Users\\34660\\.nuget\\packages\\",
-      "outputPath": "D:\\projects\\Weather\\WeatherApp\\obj\\",
+      "projectPath": "D:\\.Net\\Project\\WeatherApp\\WeatherApp.csproj",
+      "packagesPath": "C:\\Users\\25641\\.nuget\\packages\\",
+      "outputPath": "D:\\.Net\\Project\\WeatherApp\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\34660\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\25641\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -91,13 +91,5 @@
         "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.204/PortableRuntimeIdentifierGraph.json"
       }
     }
-  },
-  "logs": [
-    {
-      "code": "NU1900",
-      "level": "Warning",
-      "warningLevel": 1,
-      "message": "获取包漏洞数据时出错: 无法加载源 https://api.nuget.org/v3/index.json 的服务索引。"
-    }
-  ]
+  }
 }

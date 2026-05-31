@@ -10,5 +10,6 @@
         <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
         <converters:WeatherIconConverter x:Key="WeatherIconConverter"/>
         <converters:DateTimeToTimeStringConverter x:Key="DateTimeToTimeStringConverter"/>
+        <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
     </Application.Resources>
 </Application>

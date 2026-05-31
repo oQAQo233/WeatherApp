@@ -2,9 +2,11 @@ using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
 using WeatherApp.Models;
 using WeatherApp.Services;
+using WeatherApp.Views;
 
 namespace WeatherApp.ViewModels
 {
@@ -31,6 +33,7 @@ namespace WeatherApp.ViewModels
         private int _pressure;
         private int _visibility;
         private int _selectedCityIndex;
+        private string _userLocationCity = "";
 
         public MainViewModel()
             : this(new GeoLocationService(), new WeatherService(), new CacheService())
@@ -49,6 +52,7 @@ namespace WeatherApp.ViewModels
             RefreshCommand = new AsyncRelayCommand(RefreshWeatherAsync);
             AddCityCommand = new AsyncRelayCommand(AddCityAsync, () => !string.IsNullOrWhiteSpace(NewCityName));
             RemoveCityCommand = new RelayCommand(RemoveCity);
+            OpenCityManageCommand = new RelayCommand(OpenCityManage);
             LoadCacheAndWeatherAsync().ConfigureAwait(false);
         }
 
@@ -163,9 +167,16 @@ namespace WeatherApp.ViewModels
         public ObservableCollection<HourlyForecast> HourlyForecasts { get; }
         public ObservableCollection<CityItem> Cities { get; }
 
+        public string UserLocationCity
+        {
+            get => _userLocationCity;
+            set => SetProperty(ref _userLocationCity, value);
+        }
+
         public ICommand RefreshCommand { get; }
         public ICommand AddCityCommand { get; }
         public ICommand RemoveCityCommand { get; }
+        public ICommand OpenCityManageCommand { get; }
 
         private async Task LoadCacheAndWeatherAsync()
         {
@@ -219,9 +230,13 @@ namespace WeatherApp.ViewModels
 
                 if (string.IsNullOrEmpty(city) || city == "fail")
                 {
-                    city = "Beijing"; // Default fallback
+                    // Cannot determine location - user must manually add a city
+                    StatusMessage = "无法获取您的位置，请手动添加城市";
+                    IsLoading = false;
+                    return;
                 }
 
+                UserLocationCity = city;
                 await LoadOrAddCityAsync(city);
             }
             catch (Exception ex)
@@ -235,8 +250,8 @@ namespace WeatherApp.ViewModels
                 }
                 else
                 {
-                    // Try Beijing as default
-                    await LoadOrAddCityAsync("Beijing");
+                    // Cannot get location and no cache - user must manually add a city
+                    StatusMessage = "无法获取您的位置，请手动添加城市";
                 }
             }
             finally
@@ -363,6 +378,9 @@ namespace WeatherApp.ViewModels
         {
             if (parameter is not CityItem city) return;
 
+            // Cannot delete user location city
+            if (city.CityName.Equals(UserLocationCity, StringComparison.OrdinalIgnoreCase)) return;
+
             var index = Cities.IndexOf(city);
             Cities.Remove(city);
 
@@ -378,12 +396,42 @@ namespace WeatherApp.ViewModels
                 HourlyForecasts.Clear();
             }
         }
+
+        private void OpenCityManage(object? parameter)
+        {
+            var manageWindow = new CityManageWindow(this);
+            manageWindow.ShowDialog();
+        }
+
+        public void OnCitySelectedFromManage(string cityName)
+        {
+            var city = Cities.FirstOrDefault(c =>
+                c.CityName.Equals(cityName, StringComparison.OrdinalIgnoreCase));
+            if (city != null)
+            {
+                SelectedCityIndex = Cities.IndexOf(city);
+            }
+        }
+
+        public void AddCityFromManage(string cityName)
+        {
+            if (Cities.Any(c => c.CityName.Equals(cityName, StringComparison.OrdinalIgnoreCase)))
+            {
+                OnCitySelectedFromManage(cityName);
+                return;
+            }
+
+            var cityItem = new CityItem { CityName = cityName };
+            Cities.Add(cityItem);
+            SelectedCityIndex = Cities.Count - 1;
+        }
     }
 
     public class CityItem : ViewModelBase
     {
         private string _cityName = "";
         private WeatherData? _weather;
+        private bool _isUserLocation;
 
         public string CityName
         {
@@ -395,6 +443,12 @@ namespace WeatherApp.ViewModels
         {
             get => _weather;
             set => SetProperty(ref _weather, value);
+        }
+
+        public bool IsUserLocation
+        {
+            get => _isUserLocation;
+            set => SetProperty(ref _isUserLocation, value);
         }
     }
 }

@@ -149,6 +149,7 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
                 <!-- City Dropdown -->
@@ -181,8 +182,15 @@
                         Style="{StaticResource ModernButton}"
                         Margin="5,0"/>
 
+                <!-- Manage Cities Button -->
+                <Button Grid.Column="3"
+                        Content="管理"
+                        Command="{Binding OpenCityManageCommand}"
+                        Style="{StaticResource ModernButton}"
+                        Margin="5,0,0,0"/>
+
                 <!-- Offline Indicator -->
-                <Border Grid.Column="3"
+                <Border Grid.Column="4"
                         Background="#80FF6B6B"
                         CornerRadius="10"
                         Padding="10,5"
