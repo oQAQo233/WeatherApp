@@ -1,0 +1,14 @@
+﻿<Application x:Class="WeatherApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:WeatherApp"
+             xmlns:converters="clr-namespace:WeatherApp.Converters"
+             StartupUri="Views/MainWindow.xaml">
+    <Application.Resources>
+        <converters:KelvinToDisplayConverter x:Key="KelvinToDisplayConverter"/>
+        <converters:AlertLevelToBrushConverter x:Key="AlertLevelToBrushConverter"/>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <converters:WeatherIconConverter x:Key="WeatherIconConverter"/>
+        <converters:DateTimeToTimeStringConverter x:Key="DateTimeToTimeStringConverter"/>
+    </Application.Resources>
+</Application>

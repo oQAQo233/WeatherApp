@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "dgSpecHash": "WNpdXjKAHR8=",
+  "success": true,
+  "projectFilePath": "D:\\projects\\Weather\\WeatherApp\\WeatherApp.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\34660\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.27\\microsoft.netcore.app.ref.8.0.27.nupkg.sha512",
+    "C:\\Users\\34660\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.27\\microsoft.windowsdesktop.app.ref.8.0.27.nupkg.sha512",
+    "C:\\Users\\34660\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.27\\microsoft.aspnetcore.app.ref.8.0.27.nupkg.sha512",
+    "C:\\Users\\34660\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.27\\microsoft.netcore.app.host.win-x64.8.0.27.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "获取包漏洞数据时出错: 无法加载源 https://api.nuget.org/v3/index.json 的服务索引。",
+      "projectPath": "D:\\projects\\Weather\\WeatherApp\\WeatherApp.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\projects\\Weather\\WeatherApp\\WeatherApp.csproj",
+      "targetGraphs": []
+    }
+  ]
+}
